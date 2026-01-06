@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Báo cáo &amp; Thống kê - Phòng Tổng hợp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table container if needed */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#111318] dark:text-white min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] dark:border-b-[#2a2f3a] bg-white dark:bg-[#1a202c] px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] hidden md:block">Quản lý Phòng Tổng hợp</h2>
+</div>
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-[#dbdfe6] dark:border-[#374151] overflow-hidden">
+<div class="text-[#616f89] dark:text-[#9ca3af] flex border-none bg-[#f9fafb] dark:bg-[#2d3748] items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden text-[#111318] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f9fafb] dark:bg-[#2d3748] h-full placeholder:text-[#616f89] dark:placeholder:text-[#6b7280] px-2 text-sm font-normal leading-normal" placeholder="Tìm kiếm tài liệu..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden md:flex gap-6 text-sm font-medium text-[#616f89] dark:text-[#9ca3af]">
+<a class="hover:text-primary transition-colors" href="#">Tổng quan</a>
+<a class="text-primary font-bold" href="#">Báo cáo</a>
+<a class="hover:text-primary transition-colors" href="#">Nhân sự</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-[#616f89] dark:text-[#9ca3af]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-[#616f89] dark:text-[#9ca3af]">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-[#e5e7eb] dark:border-[#374151]" data-alt="Avatar of the user logged in" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7HSWFzT5re6wmSn0xQegQj604VJn40yH9C0O4y4fuwnSiR0HAhrj-mWl03Z2rZWOJEGkKyN_Q26r_iyBw6KT3iqMa9ZWOiNazA01i8toVqDX1Sf8dkYuOYFcMJhDDPeKz8jomL7fUObuC-TCjF5zdPXYAe9r_rwAamgKFDGDs_LDs7cTBXrx6-esWrl3OTuOssW8IZMiUebON-5P3tqeBZC074LDBXiyTD_6RpDmrdtyBYP7lyNUn8e9WA6-YDOaOPYShvikgkDcI");'></div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-8 px-4 md:px-10 lg:px-20">
+<div class="w-full max-w-[1200px] flex flex-col gap-8">
+<!-- Page Heading & Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-[#111318] dark:text-white">Báo cáo &amp; Thống kê</h1>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-base font-normal">Theo dõi hiệu suất hoạt động và tiến độ công việc của phòng ban.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Date Range Picker Mockup -->
+<div class="flex items-center bg-white dark:bg-[#1a202c] border border-[#dbdfe6] dark:border-[#374151] rounded-lg px-3 py-2 h-10 cursor-pointer hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-[#616f89] dark:text-[#9ca3af] mr-2 text-[20px] group-hover:text-primary">calendar_today</span>
+<span class="text-sm font-medium text-[#111318] dark:text-white mr-2">Tháng 10, 2023</span>
+<span class="material-symbols-outlined text-[#616f89] dark:text-[#9ca3af] text-[20px]">arrow_drop_down</span>
+</div>
+<button class="flex items-center justify-center gap-2 h-10 px-4 bg-primary hover:bg-primary/90 text-white text-sm font-bold rounded-lg transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Xuất báo cáo</span>
+</button>
+</div>
+</div>
+<!-- KPI Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stat 1 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<span class="text-[#07883b] bg-[#e6f4ea] dark:bg-[#07883b]/20 dark:text-[#4ade80] text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+                        </span>
+</div>
+<div>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-medium">Tổng tài liệu xử lý</p>
+<p class="text-[#111318] dark:text-white text-2xl font-bold mt-1">1,240</p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="text-[#07883b] bg-[#e6f4ea] dark:bg-[#07883b]/20 dark:text-[#4ade80] text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +5%
+                        </span>
+</div>
+<div>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-medium">Tỷ lệ hoàn thành</p>
+<p class="text-[#111318] dark:text-white text-2xl font-bold mt-1">85%</p>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-[#e73908] bg-[#fdf2f2] dark:bg-[#e73908]/20 dark:text-[#f87171] text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> -2%
+                        </span>
+</div>
+<div>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-medium">Việc tồn đọng</p>
+<p class="text-[#111318] dark:text-white text-2xl font-bold mt-1">12</p>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-[#616f89] bg-[#f0f2f4] dark:bg-gray-700 dark:text-gray-300 text-xs font-bold px-2 py-1 rounded-full">
+                            Active
+                        </span>
+</div>
+<div>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-medium">Nhân sự hoạt động</p>
+<p class="text-[#111318] dark:text-white text-2xl font-bold mt-1">24</p>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Chart (Bar Chart Mockup) -->
+<div class="lg:col-span-2 bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-[#111318] dark:text-white">Tiến độ công việc theo tuần</h3>
+<div class="flex gap-2">
+<span class="flex items-center text-xs text-[#616f89] dark:text-[#9ca3af] gap-1"><span class="size-2 rounded-full bg-primary"></span> Kế hoạch</span>
+<span class="flex items-center text-xs text-[#616f89] dark:text-[#9ca3af] gap-1"><span class="size-2 rounded-full bg-blue-300"></span> Thực tế</span>
+</div>
+</div>
+<!-- CSS-only Bar Chart Representation -->
+<div class="relative h-64 flex items-end justify-between gap-2 sm:gap-4 px-2">
+<!-- Y-axis lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+</div>
+<!-- Bars Group 1 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end w-full group cursor-pointer">
+<div class="flex gap-1 items-end h-[60%] w-full justify-center">
+<div class="w-3 sm:w-6 bg-blue-300 rounded-t-sm h-[80%] group-hover:opacity-80 transition-opacity"></div>
+<div class="w-3 sm:w-6 bg-primary rounded-t-sm h-full group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-[#616f89] dark:text-[#9ca3af]">Tuần 1</span>
+</div>
+<!-- Bars Group 2 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end w-full group cursor-pointer">
+<div class="flex gap-1 items-end h-[75%] w-full justify-center">
+<div class="w-3 sm:w-6 bg-blue-300 rounded-t-sm h-[90%] group-hover:opacity-80 transition-opacity"></div>
+<div class="w-3 sm:w-6 bg-primary rounded-t-sm h-full group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-[#616f89] dark:text-[#9ca3af]">Tuần 2</span>
+</div>
+<!-- Bars Group 3 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end w-full group cursor-pointer">
+<div class="flex gap-1 items-end h-[45%] w-full justify-center">
+<div class="w-3 sm:w-6 bg-blue-300 rounded-t-sm h-[100%] group-hover:opacity-80 transition-opacity"></div>
+<div class="w-3 sm:w-6 bg-primary rounded-t-sm h-[85%] group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-[#616f89] dark:text-[#9ca3af]">Tuần 3</span>
+</div>
+<!-- Bars Group 4 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end w-full group cursor-pointer">
+<div class="flex gap-1 items-end h-[90%] w-full justify-center">
+<div class="w-3 sm:w-6 bg-blue-300 rounded-t-sm h-[70%] group-hover:opacity-80 transition-opacity"></div>
+<div class="w-3 sm:w-6 bg-primary rounded-t-sm h-full group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-[#616f89] dark:text-[#9ca3af]">Tuần 4</span>
+</div>
+</div>
+</div>
+<!-- Secondary Chart (Donut Chart Mockup) -->
+<div class="bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] rounded-xl p-6 shadow-sm flex flex-col">
+<h3 class="text-lg font-bold text-[#111318] dark:text-white mb-6">Trạng thái công việc</h3>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Simple CSS Donut Chart using Conic Gradient -->
+<div class="size-48 rounded-full" style="background: conic-gradient(#135bec 0% 65%, #3b82f6 65% 85%, #ef4444 85% 100%);">
+<div class="size-32 bg-white dark:bg-[#1a202c] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center flex-col">
+<span class="text-3xl font-bold text-[#111318] dark:text-white">100%</span>
+<span class="text-xs text-[#616f89] dark:text-[#9ca3af]">Tổng quan</span>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<span class="text-[#111318] dark:text-white">Hoàn thành</span>
+</div>
+<span class="font-bold text-[#111318] dark:text-white">65%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-blue-400"></span>
+<span class="text-[#111318] dark:text-white">Đang thực hiện</span>
+</div>
+<span class="font-bold text-[#111318] dark:text-white">20%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-red-500"></span>
+<span class="text-[#111318] dark:text-white">Quá hạn</span>
+</div>
+<span class="font-bold text-[#111318] dark:text-white">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Table Section -->
+<div class="bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#2d3748] rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="flex flex-wrap items-center justify-between p-6 border-b border-[#e5e7eb] dark:border-[#2d3748]">
+<h3 class="text-lg font-bold text-[#111318] dark:text-white">Chi tiết hoạt động</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[#616f89] dark:text-[#9ca3af] text-[18px]">filter_list</span>
+<button class="pl-9 pr-4 py-2 text-sm font-medium text-[#111318] dark:text-white bg-[#f9fafb] dark:bg-[#2d3748] border border-[#e5e7eb] dark:border-[#374151] rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Lọc</button>
+</div>
+<button class="px-4 py-2 text-sm font-medium text-[#111318] dark:text-white bg-[#f9fafb] dark:bg-[#2d3748] border border-[#e5e7eb] dark:border-[#374151] rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Xem tất cả</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f9fafb] dark:bg-[#2d3748] border-b border-[#e5e7eb] dark:border-[#374151]">
+<th class="py-3 px-6 text-xs font-bold text-[#616f89] dark:text-[#9ca3af] uppercase tracking-wider">Mã tài liệu</th>
+<th class="py-3 px-6 text-xs font-bold text-[#616f89] dark:text-[#9ca3af] uppercase tracking-wider">Tên công việc</th>
+<th class="py-3 px-6 text-xs font-bold text-[#616f89] dark:text-[#9ca3af] uppercase tracking-wider">Người phụ trách</th>
+<th class="py-3 px-6 text-xs font-bold text-[#616f89] dark:text-[#9ca3af] uppercase tracking-wider">Ngày bắt đầu</th>
+<th class="py-3 px-6 text-xs font-bold text-[#616f89] dark:text-[#9ca3af] uppercase tracking-wider">Trạng thái</th>
+<th class="py-3 px-6 text-xs font-bold text-[#616f89] dark:text-[#9ca3af] uppercase tracking-wider text-right">Hành động</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-[#374151]">
+<tr class="hover:bg-[#f9fafb] dark:hover:bg-[#2d3748]/50 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-[#111318] dark:text-white">DOC-2023-001</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">Báo cáo tài chính Q3</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-6" data-alt="Avatar of Nguyen Van A" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAf3tJVztReMitWoFK5cy_gf6xOUQtuOHinJ7vm6J6Cxm17sckfvm6heeq6g4HU9T3EcY19z7yjFvckV8_xnaUMCPAR3rgUZ8MerJKzuTowlVbCSjd5awhan_J1FMuk3xFo7xgsw2_uK6RkJXwDSx9ZxQ6x7_ah58hTW4IKlCcUlMsRY--ISoCAYP1uT053dhOk2PXOd7TzADsgHBapIPTiSgc1iF4Fmk5YsGP8g9ZxFNpdSsfpsT-TARQCsas_77H-ff6ukqFer092");'></div>
+<span>Nguyễn Văn A</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-[#616f89] dark:text-[#9ca3af]">01/10/2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                        Hoàn thành
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-[#616f89] dark:text-[#9ca3af] hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#f9fafb] dark:hover:bg-[#2d3748]/50 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-[#111318] dark:text-white">DOC-2023-045</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">Kế hoạch tuyển dụng nhân sự</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-6" data-alt="Avatar of Tran Thi B" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDuM5brt-DCCJ0sIy7UA3d2JUz-_liybQGmTpBzKQ3VBaETRiDz61gcvInYSxgK1ROpvV9N3Dg6WZlz3LF6AeT0Ch0gUJ1p6pCxY-A8-2iPiewWWC6znwDqn5xR3MoKqjF9juFYZtBodocuAA1Tv38W7_7zYYqE0DPj2TJZ61wjrDFYmkElzPnxpEm9SYO0Gc8KSiPQ774m1uBT8Oo4BP4NUY2X9FxNoJBLGWITK6M8ik1krjh5cht6JLh_o41a_mFlMPYnJj71SXmX");'></div>
+<span>Trần Thi B</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-[#616f89] dark:text-[#9ca3af]">05/10/2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">
+                                        Đang xử lý
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-[#616f89] dark:text-[#9ca3af] hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#f9fafb] dark:hover:bg-[#2d3748]/50 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-[#111318] dark:text-white">DOC-2023-089</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">Tổng hợp dữ liệu tháng 9</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-6" data-alt="Avatar of Le Van C" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC6FJZ90ypFX8k1oVBFAvDmxxFbJjX_Pg3bR8ewli_MaTMi-YmJY_L-bEktVVE2PUtcKFaqZq-8OpqDguOMw4W6GdpMe_Jnbz8Cf1qOXb0ehtSMp4C5nlRcXG4-ztZ9on5Xt6BjFuneaDN1kzdnMmT69XesduUoD7KbWzvgITujiKv1xfewAGfDN0hvHaFsHzBUk3SFMgweNsum-epktdq-4G0bjTYiUtUGmFihmP0I4SgLzelG01pFpZ6zuuVcE54xaxYTf3FU5zyc");'></div>
+<span>Lê Văn C</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-[#616f89] dark:text-[#9ca3af]">02/10/2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+                                        Quá hạn
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-[#616f89] dark:text-[#9ca3af] hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#f9fafb] dark:hover:bg-[#2d3748]/50 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-[#111318] dark:text-white">DOC-2023-112</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">Phê duyệt mua sắm T11</td>
+<td class="py-4 px-6 text-sm text-[#111318] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-6" data-alt="Avatar of Pham Thi D" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjBjhaGThzRATpyBBf67MukD03v8kZO1Z-o52ipcvxAslKO5OIHTdfHRPe4jJJjzpVvJVYr1U9-VJ19uAwtDdFK1zXJBYhUQqNGv2mqRXCTwV0xZceHzemPXIgtB3azl-GRRtPf8hhnHZMsv3e3MFHxP3L9rwNu4ZHm8yIQnKQQtIXxnaNvsrc5lqwrZzecVxkO5y3oSemSs485XcQv7x_aCynkHU6MZgAoHxpd6oE4rZbCcD0tZFmo_D8K31q8CdODfOq9gMcjbf5");'></div>
+<span>Phạm Thị D</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-[#616f89] dark:text-[#9ca3af]">08/10/2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">
+                                        Đang xử lý
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-[#616f89] dark:text-[#9ca3af] hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 border-t border-[#e5e7eb] dark:border-[#2d3748]">
+<p class="text-sm text-[#616f89] dark:text-[#9ca3af]">Hiển thị <span class="font-medium text-[#111318] dark:text-white">1</span> đến <span class="font-medium text-[#111318] dark:text-white">4</span> trong số <span class="font-medium text-[#111318] dark:text-white">128</span> kết quả</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-sm font-medium text-[#616f89] dark:text-[#9ca3af] bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#374151] rounded hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50">Trước</button>
+<button class="px-3 py-1 text-sm font-medium text-white bg-primary border border-primary rounded hover:bg-primary/90">1</button>
+<button class="px-3 py-1 text-sm font-medium text-[#616f89] dark:text-[#9ca3af] bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#374151] rounded hover:bg-gray-50 dark:hover:bg-gray-700">2</button>
+<button class="px-3 py-1 text-sm font-medium text-[#616f89] dark:text-[#9ca3af] bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#374151] rounded hover:bg-gray-50 dark:hover:bg-gray-700">3</button>
+<span class="px-2 py-1 text-[#616f89] dark:text-[#9ca3af]">...</span>
+<button class="px-3 py-1 text-sm font-medium text-[#616f89] dark:text-[#9ca3af] bg-white dark:bg-[#1a202c] border border-[#e5e7eb] dark:border-[#374151] rounded hover:bg-gray-50 dark:hover:bg-gray-700">Sau</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

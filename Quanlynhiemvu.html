@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Công việc/Nhiệm vụ - Phòng Tổng hợp</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-white antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navbar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#1a2231] px-6 py-3 shadow-sm">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined !text-[24px]">grid_view</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">Phòng Tổng hợp</h2>
+</div>
+<div class="hidden md:flex h-10 w-full max-w-sm items-center gap-2 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 px-3">
+<span class="material-symbols-outlined text-[#616f89]">search</span>
+<input class="flex-1 bg-transparent text-sm font-medium leading-normal placeholder:text-[#616f89] focus:outline-none dark:text-white" placeholder="Tìm kiếm nhanh..."/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium text-[#616f89] hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Trang chủ</a>
+<a class="text-sm font-bold text-primary" href="#">Công việc</a>
+<a class="text-sm font-medium text-[#616f89] hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Nhân sự</a>
+<a class="text-sm font-medium text-[#616f89] hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Báo cáo</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="relative flex size-10 items-center justify-center rounded-full bg-[#f0f2f4] dark:bg-gray-800 hover:bg-[#e1e4e8] dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[#111318] dark:text-white">notifications</span>
+<span class="absolute top-2 right-2 size-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#1a2231]"></span>
+</button>
+<div class="size-10 rounded-full bg-cover bg-center border border-[#dbdfe6] dark:border-gray-700" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5FSYC7wBX6a7WvsDT45xUceWG4l5OyV17Pkaeh4-Pj87fGL4bbZHL7HgrFZ8zGHSTlIW_Ew2fKNv1oZDpSEDxdQKl-LjLo-AY4d5iyWtdQFtl1QzTWX11OVbIE9ll_eOox7jNaOU6LwarwCyyuObebkGUSkONIgsGnNZpdZ0HjcJSt754AnZctJDUNodVadsdZXf9_a1sGE5Xss_XazyLTKhqpry9QC88RRhn9u9PiNJ7vxEOnxyOe3XbvZSAR6zKYK64Tbialhe5");'></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- Main Content -->
+<main class="flex-1 px-4 py-6 md:px-8 md:py-8 lg:px-12 w-full max-w-[1440px] mx-auto">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-6 text-sm">
+<a class="text-[#616f89] dark:text-gray-400 font-medium hover:text-primary transition-colors" href="#">Trang chủ</a>
+<span class="material-symbols-outlined text-[16px] text-[#616f89] dark:text-gray-500">chevron_right</span>
+<span class="text-[#111318] dark:text-white font-medium">Quản lý Nhiệm vụ</span>
+</div>
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl md:text-4xl font-black text-[#111318] dark:text-white tracking-tight">Quản lý Nhiệm vụ</h1>
+<p class="text-[#616f89] dark:text-gray-400 text-base">Theo dõi tiến độ, phân công và trạng thái các công việc của phòng ban</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm font-bold text-[#111318] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="hidden sm:inline">Xuất dữ liệu</span>
+</button>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition-colors ring-offset-1 focus:ring-2 ring-primary">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Tạo công việc</span>
+</button>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- Stat Card 1 -->
+<div class="flex flex-col gap-1 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#616f89] dark:text-gray-400 text-sm font-semibold">Tổng công việc</span>
+<span class="flex size-8 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-2xl font-bold text-[#111318] dark:text-white">45</span>
+<span class="text-xs font-medium text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-1.5 py-0.5 rounded">+12% tuần này</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex flex-col gap-1 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#616f89] dark:text-gray-400 text-sm font-semibold">Đang thực hiện</span>
+<span class="flex size-8 items-center justify-center rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">hourglass_top</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-2xl font-bold text-[#111318] dark:text-white">12</span>
+<span class="text-xs font-medium text-[#616f89] dark:text-gray-400">Đúng tiến độ</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex flex-col gap-1 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#616f89] dark:text-gray-400 text-sm font-semibold">Chờ duyệt</span>
+<span class="flex size-8 items-center justify-center rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-[20px]">rate_review</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-2xl font-bold text-[#111318] dark:text-white">5</span>
+<span class="text-xs font-medium text-[#616f89] dark:text-gray-400">Cần xử lý ngay</span>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="flex flex-col gap-1 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#616f89] dark:text-gray-400 text-sm font-semibold">Hoàn thành</span>
+<span class="flex size-8 items-center justify-center rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-2xl font-bold text-[#111318] dark:text-white">28</span>
+<span class="text-xs font-medium text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-1.5 py-0.5 rounded">+5 hôm nay</span>
+</div>
+</div>
+</div>
+<!-- Filters & Actions Bar -->
+<div class="flex flex-col lg:flex-row gap-4 mb-6 justify-between items-start lg:items-center">
+<div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#616f89]">search</span>
+<input class="w-full rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] pl-10 pr-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary dark:text-white placeholder:text-[#616f89]" placeholder="Tìm tên công việc, ID..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 sm:pb-0">
+<!-- Filter: Assignee -->
+<div class="relative group">
+<button class="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-4 py-2.5 text-sm font-medium text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px] text-[#616f89]">person</span>
+                                Người thực hiện
+                                <span class="material-symbols-outlined text-[20px] text-[#616f89]">arrow_drop_down</span>
+</button>
+</div>
+<!-- Filter: Priority -->
+<div class="relative group">
+<button class="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-4 py-2.5 text-sm font-medium text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px] text-[#616f89]">flag</span>
+                                Mức độ ưu tiên
+                                <span class="material-symbols-outlined text-[20px] text-[#616f89]">arrow_drop_down</span>
+</button>
+</div>
+<!-- Filter: Status -->
+<div class="relative group">
+<button class="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-4 py-2.5 text-sm font-medium text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px] text-[#616f89]">filter_list</span>
+                                Trạng thái
+                                <span class="material-symbols-outlined text-[20px] text-[#616f89]">arrow_drop_down</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-[#f0f2f4] dark:bg-gray-800 p-1 rounded-lg self-end lg:self-auto">
+<button class="flex items-center justify-center p-1.5 rounded-md bg-white dark:bg-[#1a2231] text-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">table_rows</span>
+</button>
+<button class="flex items-center justify-center p-1.5 rounded-md text-[#616f89] hover:bg-white/50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px]">view_kanban</span>
+</button>
+</div>
+</div>
+<!-- Task List Table -->
+<div class="w-full overflow-hidden rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f8f9fa] dark:bg-gray-800/50 border-b border-[#dbdfe6] dark:border-gray-700">
+<th class="py-4 px-6 w-12">
+<input class="size-4 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" type="checkbox"/>
+</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#616f89] dark:text-gray-400">Tên công việc</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#616f89] dark:text-gray-400">Người thực hiện</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#616f89] dark:text-gray-400">Hạn chót</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#616f89] dark:text-gray-400">Ưu tiên</th>
+<th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#616f89] dark:text-gray-400">Trạng thái</th>
+<th class="py-4 px-6 w-20 text-center text-xs font-bold uppercase tracking-wider text-[#616f89] dark:text-gray-400">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbdfe6] dark:divide-gray-700">
+<!-- Row 1 -->
+<tr class="group hover:bg-[#f8f9fa] dark:hover:bg-gray-800/30 transition-colors">
+<td class="py-4 px-6">
+<input class="size-4 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<a class="text-sm font-semibold text-[#111318] dark:text-white hover:text-primary mb-1" href="#">Báo cáo tài chính Q3/2023</a>
+<span class="text-xs text-[#616f89] dark:text-gray-400">ID: #TASK-2024-001</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-white dark:border-gray-700 shadow-sm" data-alt="Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUxhsiQcSCT_TR9g3UBzSuvmIzdOqTsSV8LJvDI7LgTPqXf3MaWQ65TdmdPqqqYQ7FiwFNLx2breIKR6co3WlC4CybK2r_-7vyyJ1GuQJea3a0Hiq9kQqaiLYmOT3x_OOYR_FkJ1GQn_WGBPV06hnu4CFR_enNcXTxYoUGoiomvi-uFu8NtiJiLJDR4oLbZLMctJDfj_MEsKb1bsX7wvJSA3izgJwMinPrNo6uwTQeMVKgSnJHMpuo7cNRstIFcGsiDKPiqBatudQM");'></div>
+<span class="text-sm font-medium text-[#111318] dark:text-gray-200">Nguyễn Thu Hà</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2 text-sm text-[#111318] dark:text-gray-300">
+<span class="material-symbols-outlined text-[16px] text-[#616f89]">calendar_today</span>
+                                        25/10/2023
+                                    </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-red-50 dark:bg-red-900/30 px-2.5 py-1 text-xs font-semibold text-red-700 dark:text-red-400">
+<span class="size-1.5 rounded-full bg-red-600 dark:bg-red-400"></span>
+                                        Cao
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center rounded-full bg-yellow-100 dark:bg-yellow-900/30 px-2.5 py-1 text-xs font-semibold text-yellow-800 dark:text-yellow-400">
+                                        Đang làm
+                                    </span>
+</td>
+<td class="py-4 px-6 text-center">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-[#616f89]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-[#f8f9fa] dark:hover:bg-gray-800/30 transition-colors">
+<td class="py-4 px-6">
+<input class="size-4 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<a class="text-sm font-semibold text-[#111318] dark:text-white hover:text-primary mb-1" href="#">Cập nhật hồ sơ nhân sự mới</a>
+<span class="text-xs text-[#616f89] dark:text-gray-400">ID: #TASK-2024-002</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-white dark:border-gray-700 shadow-sm" data-alt="Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxHbgDI_FeyBOdOga8mdzplDSEbGqy4v4-n2lsfwjkfLZ2a_mZL-gbEqj0PjQKb11D92USoawciwQ6FRUZo8OIxNHHpKR55SHZYTj_4MpdZM11dS-v-j0Ho6BqnxGkZz4bvs4gTMd2MdOyR4ReN9vBpZlV66G5F_xCUPatq3P1diit3Pj3mPmDX_h48CeQQjE65P6Xjb-ygqYx-DTh4Kdyz1qtcepnxU1gud5HHNIuJ7yEVYxr6tRUYrKZCzph8k52z8HBMe3f6bMP");'></div>
+<span class="text-sm font-medium text-[#111318] dark:text-gray-200">Trần Minh Tuấn</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2 text-sm text-[#111318] dark:text-gray-300">
+<span class="material-symbols-outlined text-[16px] text-[#616f89]">calendar_today</span>
+                                        28/10/2023
+                                    </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-blue-50 dark:bg-blue-900/30 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-400">
+<span class="size-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                                        Trung bình
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-2.5 py-1 text-xs font-semibold text-blue-800 dark:text-blue-400">
+                                        Mới
+                                    </span>
+</td>
+<td class="py-4 px-6 text-center">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-[#616f89]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-[#f8f9fa] dark:hover:bg-gray-800/30 transition-colors">
+<td class="py-4 px-6">
+<input class="size-4 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<a class="text-sm font-semibold text-[#111318] dark:text-white hover:text-primary mb-1" href="#">Kiểm kê tài sản phòng họp</a>
+<span class="text-xs text-[#616f89] dark:text-gray-400">ID: #TASK-2024-003</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-white dark:border-gray-700 shadow-sm" data-alt="Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoS-LMny7h5PNoX_5f8x2NwVRdvoVAIjhGlJQAu8wsFE2tBgi-LS5cohoZXUlTVRTkoGOciylnKXTXFKpiNS-xyTnNUaMJ3zS6qgXIC6Ccagq2gj7pDD7FgtY7fAARLOX5jNK0AZYhP7_nb2IWMVBfZWtyLzag_F7WtwpfeFb7k0stoq55lsvKJOwMdbmMAlRAj8ZfINF66IHL7KVGJmnRN3e2pRbkId8dxngNLCFJ8cp9VGa9dRx2K1z0eK6oNwfDj1HtyN-ksH4D");'></div>
+<span class="text-sm font-medium text-[#111318] dark:text-gray-200">Lê Văn Khoa</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2 text-sm text-[#111318] dark:text-gray-300">
+<span class="material-symbols-outlined text-[16px] text-[#616f89]">calendar_today</span>
+                                        20/10/2023
+                                    </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-700 px-2.5 py-1 text-xs font-semibold text-gray-700 dark:text-gray-300">
+<span class="size-1.5 rounded-full bg-gray-500 dark:bg-gray-400"></span>
+                                        Thấp
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-1 text-xs font-semibold text-green-800 dark:text-green-400">
+                                        Hoàn thành
+                                    </span>
+</td>
+<td class="py-4 px-6 text-center">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-[#616f89]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-[#f8f9fa] dark:hover:bg-gray-800/30 transition-colors">
+<td class="py-4 px-6">
+<input class="size-4 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<a class="text-sm font-semibold text-[#111318] dark:text-white hover:text-primary mb-1" href="#">Chuẩn bị tài liệu họp Ban Giám Đốc</a>
+<span class="text-xs text-[#616f89] dark:text-gray-400">ID: #TASK-2024-004</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-white dark:border-gray-700 shadow-sm" data-alt="Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhLs6wDR1IqJExWctiBISbxlhWdg07bAL4JNz2Dn8ih7JjcPjG60WUpqjE2XvhL348_ymSXUMkX3yQABgZmShxB2zpLf5zpdm17Z3FYt1xAl_4Hwv1xbh7eafjEPEaNmY2E0QotGrZYH9HgbEfxqYK2uWOxYPOO1DOivMRGtjUTN3vZlXkNCJt-dsoaw-1OJu3XeASE-vjSOwhHNYCFjJVbEzIQkqF0C940CVLFwllTpR-X7Xp-roPm1eRXeIbo5Iy5CjJC5Y7zY1d");'></div>
+<span class="text-sm font-medium text-[#111318] dark:text-gray-200">Phạm Thị Lan</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2 text-sm text-red-600 dark:text-red-400 font-medium">
+<span class="material-symbols-outlined text-[16px]">error</span>
+                                        18/10/2023
+                                    </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-red-50 dark:bg-red-900/30 px-2.5 py-1 text-xs font-semibold text-red-700 dark:text-red-400">
+<span class="size-1.5 rounded-full bg-red-600 dark:bg-red-400"></span>
+                                        Cao
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/30 px-2.5 py-1 text-xs font-semibold text-red-800 dark:text-red-400">
+                                        Quá hạn
+                                    </span>
+</td>
+<td class="py-4 px-6 text-center">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-[#616f89]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-[#dbdfe6] dark:border-gray-700 px-6 py-4">
+<p class="text-sm text-[#616f89] dark:text-gray-400">
+                        Hiển thị <span class="font-medium text-[#111318] dark:text-white">1</span> đến <span class="font-medium text-[#111318] dark:text-white">4</span> trong tổng số <span class="font-medium text-[#111318] dark:text-white">45</span> kết quả
+                    </p>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-3 py-1.5 text-sm font-medium text-[#616f89] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50">
+                            Trước
+                        </button>
+<button class="flex items-center justify-center rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700">
+                            1
+                        </button>
+<button class="flex items-center justify-center rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-3 py-1.5 text-sm font-medium text-[#616f89] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
+                            2
+                        </button>
+<button class="flex items-center justify-center rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-3 py-1.5 text-sm font-medium text-[#616f89] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
+                            3
+                        </button>
+<button class="flex items-center justify-center rounded-lg border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-[#1a2231] px-3 py-1.5 text-sm font-medium text-[#616f89] dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
+                            Sau
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
